@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+             xmlns:vm="clr-namespace:LocationTrackerApp.ViewModels"
+             x:Class="LocationTrackerApp.Views.MainPage"
+             Title="Location Tracker"
+             x:DataType="vm:MainViewModel">
+
+    <Grid RowDefinitions="*,Auto">
+        <maps:Map x:Name="MapView"
+                  IsShowingUser="True"
+                  MapType="Street"
+                  Grid.Row="0">
+        </maps:Map>
+
+        <Frame Grid.Row="1" 
+               BackgroundColor="#512BD4"
+               CornerRadius="20,20,0,0"
+               Padding="20"
+               HasShadow="True">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="{Binding StatusMessage}"
+                       TextColor="White"
+                       FontSize="14"
+                       HorizontalOptions="Center"
+                       FontAttributes="Bold"/>
+
+                <Label Text="{Binding LocationCount, StringFormat='Points Recorded: {0}'}"
+                       TextColor="White"
+                       FontSize="12"
+                       HorizontalOptions="Center"/>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                    <Button Grid.Column="0"
+                            Text="{Binding TrackingButtonText}"
+                            Command="{Binding ToggleTrackingCommand}"
+                            BackgroundColor="White"
+                            TextColor="#512BD4"
+                            CornerRadius="10"
+                            HeightRequest="50"/>
+
+                    <Button Grid.Column="1"
+                            Text="Clear Data"
+                            Command="{Binding ClearDataCommand}"
+                            BackgroundColor="#DFD8F7"
+                            TextColor="#512BD4"
+                            CornerRadius="10"
+                            HeightRequest="50"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+
+</ContentPage>

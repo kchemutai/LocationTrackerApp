@@ -1,0 +1,22 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache/options
+.vs/
+
+# Mac files
+.DS_Store
+
+# Android
+*.apk
+*.aab
+
+# Sensitive data
+**/AndroidManifest.xml
